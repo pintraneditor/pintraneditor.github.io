@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sân Live - Live bóng đá có bảng tỷ số ngay trên hình</title>
+<meta name="description" content="App Android quay và phát trực tiếp trận bóng lên YouTube, Facebook, có bảng tỷ số, đồng hồ và hiệu ứng ăn mừng bàn thắng.">
+<link rel="icon" href="tep/logo.png">
+<style>
+@font-face { font-family: Lexend; font-weight: 700; src: url(tep/Lexend-Bold.ttf); font-display: swap; }
+:root { --nen: #050814; --the: #11172b; --vien: #232c49; --phu: #aab3ca; --do: #e50914; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--nen); color: #fff; font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+h1, h2, h3, .nut, .hieu { font-family: Lexend, system-ui, sans-serif; font-weight: 700; }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; }
+.khung { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+nav { position: sticky; top: 0; z-index: 5; background: rgb(5 8 20 / .9); border-bottom: 1px solid var(--vien); }
+nav .khung { display: flex; align-items: center; gap: 24px; height: 64px; }
+.hieu { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 20px; font-style: italic; text-decoration: none; }
+.hieu img { width: 40px; height: 40px; }
+.hieu b { color: #ff3a36; }
+nav a.muc { color: var(--phu); text-decoration: none; font-size: 15px; }
+nav a.muc:hover { color: #fff; }
+.nut { display: inline-block; padding: 14px 26px; border-radius: 14px; background: linear-gradient(135deg, #ff3a36, #b00012); text-decoration: none; }
+.nut:hover { filter: brightness(1.12); }
+.nut.nho { padding: 8px 16px; border-radius: 10px; font-size: 14px; }
+header { padding: 72px 0 64px; text-align: center; background: linear-gradient(rgb(5 8 20 / .45), var(--nen) 92%), url(tep/nen-san.webp) center / cover; }
+h1 { text-wrap: balance; max-width: 780px; margin: 0 auto 18px; font-size: clamp(32px, 6vw, 56px); line-height: 1.2; letter-spacing: -.5px; }
+header p { max-width: 620px; margin: 0 auto 28px; font-size: 18px; color: #dbe1f0; }
+.ghi { display: block; margin-top: 12px; font-size: 14px; color: var(--phu); }
+.may { max-width: 860px; margin: 48px auto 0; padding: 10px; border-radius: 32px; background: #000; border: 2px solid #3a4364; box-shadow: 0 30px 80px rgb(0 0 0 / .6); }
+.may img { border-radius: 22px; width: 100%; }
+section { padding: 72px 0; }
+h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.25; text-align: center; margin-bottom: 10px; }
+.dan { max-width: 620px; margin: 0 auto 36px; text-align: center; color: var(--phu); }
+.luoi { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.the { padding: 22px; border-radius: 18px; background: var(--the); border: 1px solid var(--vien); }
+.the h3 { font-size: 18px; margin-bottom: 6px; }
+.the p { color: var(--phu); font-size: 15px; }
+.hieu-ung { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+.hieu-ung figure { border-radius: 18px; overflow: hidden; background: var(--the); border: 1px solid var(--vien); }
+.hieu-ung video { width: 100%; aspect-ratio: 720 / 108; background: #000; }
+.hieu-ung figcaption { padding: 14px 18px 18px; font-size: 14px; color: var(--phu); }
+.hieu-ung h3 { color: #fff; font-size: 17px; }
+.som { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 8px; background: #33405f; font: 600 12px/18px system-ui, sans-serif; vertical-align: middle; }
+.anh { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.anh img { border-radius: 18px; border: 1px solid var(--vien); width: 100%; }
+.anh p { margin-top: 8px; text-align: center; color: var(--phu); font-size: 14px; }
+ol { list-style: none; counter-reset: b; }
+ol li { counter-increment: b; }
+ol li::before { content: counter(b); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 12px; border-radius: 50%; background: var(--do); font: 700 16px Lexend, sans-serif; }
+.hoi { max-width: 720px; margin: 0 auto; }
+details { border-bottom: 1px solid var(--vien); padding: 16px 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { padding-top: 8px; color: var(--phu); }
+.cuoi { text-align: center; background: linear-gradient(135deg, #2a0b16, #0d1330); }
+footer { padding: 28px 20px; text-align: center; color: var(--phu); font-size: 13px; border-top: 1px solid var(--vien); }
+@media (max-width: 640px) { nav a.muc { display: none; } header { padding-top: 48px; } section { padding: 52px 0; } .may { border-radius: 20px; padding: 6px; } .may img { border-radius: 14px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="khung">
+    <a class="hieu" href="#"><img src="tep/logo.png" alt="">Sân <b>Live</b></a>
+    <a class="muc" href="#tinh-nang">Tính năng</a>
+    <a class="muc" href="#hieu-ung">Hiệu ứng</a>
+    <a class="muc" href="#cai-dat">Cài đặt</a>
+    <a class="nut nho tai">Tải app</a>
+  </div>
+</nav>
+
+<header>
+  <div class="khung">
+    <h1>Live bóng đá sân phủi, bảng tỷ số nằm ngay trên hình</h1>
+    <p>Một chiếc điện thoại Android là đủ để quay hoặc phát trực tiếp lên YouTube, Facebook. Ghi bàn là cả bảng tỷ số ăn mừng.</p>
+    <a class="nut tai">Tải app cho Android</a>
+    <span class="ghi">Android 8 trở lên · khoảng 110 MB · miễn phí</span>
+    <div class="may"><img src="tep/man-hinh-chinh.jpg" alt="Màn hình chính của Sân Live với ba mục Quay video, Phát live và Kho hiệu ứng"></div>
+  </div>
+</header>
+
+<section id="hieu-ung">
+  <div class="khung">
+    <h2>Bàn thắng nào cũng có màn ăn mừng</h2>
+    <p class="dan">Mỗi đội chọn riêng một hiệu ứng, có tiếng đi kèm và đổi màu theo màu áo. Có sẵn 5 hiệu ứng, thêm 7 hiệu ứng khác sắp ra mắt.</p>
+    <div class="hieu-ung">
+      <figure><video src="tep/bach-ho.mp4" poster="tep/bach-ho.jpg" muted loop playsinline preload="none" aria-label="Hiệu ứng Bạch Hổ Trảm Nguyệt"></video><figcaption><h3>Bạch Hổ Trảm Nguyệt <span class="som">Sắp ra mắt</span></h3>Bạch Hổ lướt trên mặt hồ dưới trăng, vung vuốt xé toạc màn đêm.</figcaption></figure>
+      <figure><video src="tep/rong-lua.mp4" poster="tep/rong-lua.jpg" muted loop playsinline preload="none" aria-label="Hiệu ứng Long Thần Giáng Thế"></video><figcaption><h3>Long Thần Giáng Thế <span class="som">Sắp ra mắt</span></h3>Rồng thần cuộn quanh bóng, gầm phun lửa ngập bảng.</figcaption></figure>
+      <figure><video src="tep/toc-thuong.mp4" poster="tep/toc-thuong.jpg" muted loop playsinline preload="none" aria-label="Hiệu ứng Thiên Lang Nhất Kích"></video><figcaption><h3>Thiên Lang Nhất Kích <span class="som">Sắp ra mắt</span></h3>Mecha sói lao tới đâm thương, sóng âm đánh sập cả dãy phố.</figcaption></figure>
+      <figure><video src="tep/trong-hoi.mp4" poster="tep/trong-hoi.jpg" muted loop playsinline preload="none" aria-label="Hiệu ứng Trống Sấm Khai Hội"></video><figcaption><h3>Trống Sấm Khai Hội <span class="som">Sắp ra mắt</span></h3>Bóng nện trống hội, pháo nổ đỏ sân rồi chữ GOAL bật ra.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="tinh-nang">
+  <div class="khung">
+    <h2>Làm cho người đứng ngoài sân</h2>
+    <p class="dan">Nút to, bấm một chạm, để mắt bạn vẫn theo được trận đấu.</p>
+    <div class="luoi">
+      <div class="the"><h3>Bảng tỷ số sẵn trong video</h3><p>Tên đội, màu áo, logo giải và đồng hồ trận. Chạm để cộng bàn, chạm nhanh hai lần để trừ.</p></div>
+      <div class="the"><h3>Live YouTube và Facebook</h3><p>Đăng nhập YouTube để app tự tạo buổi live, hoặc dán stream key là phát. Mạng yếu thì tự giảm chất lượng, rớt mạng thì tự nối lại.</p></div>
+      <div class="the"><h3>Quay không cần mạng</h3><p>Video tự tách mỗi 10 phút, lỡ máy tắt đột ngột cũng chỉ mất đoạn đang quay dở.</p></div>
+      <div class="the"><h3>Vừa live vừa lưu</h3><p>Buổi live được lưu luôn vào điện thoại, hết trận có ngay video để đăng lại.</p></div>
+      <div class="the"><h3>Kiểm tra trước trận</h3><p>Một bảng cho biết mạng, stream key, micro, pin và chỗ trống đã ổn chưa.</p></div>
+      <div class="the"><h3>Lỡ rời app vẫn yên tâm</h3><p>Có cuộc gọi hay bấm nhầm ra ngoài, quay lại chỉ cần một nút để phát tiếp.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="khung">
+    <h2>Trong app trông thế này</h2>
+    <p class="dan">Xem thử hiệu ứng trước khi chọn, kiểm tra máy trước khi bóng lăn.</p>
+    <div class="anh">
+      <div><img src="tep/kho-hieu-ung.jpg" loading="lazy" alt="Kho hiệu ứng trong app"><p>Kho hiệu ứng</p></div>
+      <div><img src="tep/kiem-tra.jpg" loading="lazy" alt="Bảng kiểm tra trước trận"><p>Kiểm tra trước trận</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cai-dat">
+  <div class="khung">
+    <h2>Cài trong ba bước</h2>
+    <p class="dan">App chưa có trên Google Play nên tải thẳng file APK.</p>
+    <ol class="luoi">
+      <li class="the"><h3>Tải file</h3><p>Bấm <a class="tai">Tải app</a> ngay trên điện thoại Android.</p></li>
+      <li class="the"><h3>Cho phép cài</h3><p>Mở file vừa tải. Khi máy hỏi, cho phép cài ứng dụng từ nguồn này.</p></li>
+      <li class="the"><h3>Mở app</h3><p>Cho phép dùng camera và micro, chọn Quay video hoặc Phát live.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="khung">
+    <h2>Hỏi nhanh</h2>
+    <div class="hoi">
+      <details><summary>Có bản cho iPhone không?</summary><p>Hiện chỉ có bản Android để tải.</p></details>
+      <details><summary>App có mất tiền không?</summary><p>Không, bạn tải và dùng miễn phí. 7 hiệu ứng mới sẽ sớm ra mắt.</p></details>
+      <details><summary>Lấy stream key ở đâu?</summary><p>Trong app, vào Cài đặt, mục Nơi phát, bấm Lấy key, đăng nhập YouTube hoặc Facebook, sao chép khóa luồng rồi quay lại bấm Dán. YouTube có thể bắt chờ tới 24 giờ trong lần bật live đầu tiên.</p></details>
+      <details><summary>Nên dùng máy và mạng thế nào?</summary><p>Dùng giá đỡ, mang sạc dự phòng và bật Không làm phiền. Nếu hình giật hoặc máy nóng thì chọn 720p, 30 hình mỗi giây.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cuoi">
+  <div class="khung">
+    <h2>Trận tới, cho cả nhà cùng xem</h2>
+    <p class="dan">Cài Sân Live và phát thử ở chế độ riêng tư vài phút trước khi đá thật.</p>
+    <a class="nut tai">Tải app cho Android</a>
+  </div>
+</section>
+
+<footer>Sân Live · <a href="chinh-sach-quyen-rieng-tu.html">Chính sách quyền riêng tư</a> · Phông chữ Lexend theo giấy phép <a href="tep/Lexend-OFL.txt">SIL OFL</a></footer>
+
+<script>
+// Đổi link tải ở đúng một chỗ này: tên file đặt cạnh trang, hoặc đường dẫn đầy đủ tới nơi chứa file APK
+const LINK_TAI = ""; // để trống là chưa mở tải
+for (const a of document.querySelectorAll(".tai")) {
+  if (!LINK_TAI) {
+    if (a.classList.contains("nut")) a.textContent = "Sắp có bản tải";
+    continue;
+  }
+  a.href = LINK_TAI;
+  a.setAttribute("download", "");
+  if (!a.classList.contains("nut")) a.style.textDecoration = "underline";
+}
+// Video chỉ tải và chạy khi cuộn tới; máy bật giảm chuyển động thì để ảnh đứng yên
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const xem = new IntersectionObserver(muc => muc.forEach(m => m.isIntersecting ? m.target.play().catch(() => {}) : m.target.pause()), { threshold: .3 });
+  document.querySelectorAll("video").forEach(v => xem.observe(v));
+}
+</script>
+</body>
+</html>
