@@ -42,6 +42,10 @@ h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.25; text-align: center; m
 .san { border-radius: 20px; overflow: hidden; background: var(--the); border: 1px solid var(--vien); box-shadow: 0 24px 70px rgb(0 0 0 / .55); }
 .san video { width: 100%; aspect-ratio: 720 / 108; background: #000; }
 .san figcaption { padding: 18px 22px 20px; color: var(--phu); }
+.khungTieng { position: relative; }
+#batTieng { position: absolute; right: 10px; bottom: 10px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .35); background: rgb(5 8 20 / .78); color: #fff; font: 600 13px/1 system-ui, sans-serif; cursor: pointer; }
+#batTieng:hover { background: #b00012; }
+@media (max-width: 640px) { #batTieng { position: static; display: block; margin: 10px auto 0; } }
 .san h3 { color: #fff; font-size: 22px; }
 .chon { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 14px; }
 .chon button { padding: 0; overflow: hidden; border-radius: 12px; border: 2px solid var(--vien); background: var(--the); color: var(--phu); font: 600 13px/1.35 system-ui, sans-serif; cursor: pointer; }
@@ -110,7 +114,7 @@ footer { padding: 28px 20px; text-align: center; color: var(--phu); font-size: 1
     <h2>Bàn thắng nào cũng có màn ăn mừng</h2>
     <p class="dan">Mỗi đội chọn riêng một hiệu ứng, có tiếng đi kèm và đổi màu theo màu áo. Có sẵn 5 hiệu ứng, thêm 11 hiệu ứng khác sắp ra mắt.</p>
     <figure class="san">
-      <video id="manLon" src="tep/ninja.mp4" poster="tep/ninja.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Hiệu ứng Phong Cầu Phá Thạch"></video>
+      <div class="khungTieng"><video id="manLon" src="tep/ninja.mp4" poster="tep/ninja.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Hiệu ứng Phong Cầu Phá Thạch"></video><button type="button" id="batTieng" aria-pressed="false">🔇 Bật tiếng</button></div>
       <figcaption><h3><b id="tenHieuUng">Phong Cầu Phá Thạch</b> <span class="som">Sắp ra mắt</span></h3><p id="moTa">Hai ninja vò gió thành cầu, đập vỡ vách đá, chữ GOAL bật ra từ vụ nổ.</p></figcaption>
     </figure>
     <div class="chon" role="group" aria-label="Chọn hiệu ứng">
@@ -180,7 +184,7 @@ footer { padding: 28px 20px; text-align: center; color: var(--phu); font-size: 1
   </div>
 </section>
 
-<footer>Sân Live · <a href="chinh-sach-quyen-rieng-tu.html">Chính sách quyền riêng tư</a> · Phông chữ Lexend theo giấy phép <a href="tep/Lexend-OFL.txt">SIL OFL</a></footer>
+<footer>Sân Live · <a href="chinh-sach-quyen-rieng-tu.html">Chính sách quyền riêng tư</a> · Một số âm thanh hiệu ứng phối lại từ mẫu của <a href="https://heltonyan.itch.io/retroanimesfx">Helton Yan</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) · Phông chữ Lexend theo giấy phép <a href="tep/Lexend-OFL.txt">SIL OFL</a></footer>
 
 <script>
 // Đổi link tải ở đúng một chỗ này: tên file đặt cạnh trang, hoặc đường dẫn đầy đủ tới nơi chứa file APK
@@ -197,10 +201,22 @@ for (const a of document.querySelectorAll(".tai")) {
 // Video câm tự chạy, cuộn khỏi màn hình thì tạm dừng. Video giới thiệu chỉ chạy khi người xem bấm.
 const xem = new IntersectionObserver(muc => muc.forEach(m => {
   if (!m.isIntersecting) m.target.pause();
-  else if (m.target.muted && m.target.autoplay) m.target.play().catch(() => {});
+  else if (m.target.autoplay) m.target.play().catch(() => {});
 }));
 document.querySelectorAll("video").forEach(v => xem.observe(v));
 const manLon = document.getElementById("manLon");
+// Trình duyệt chỉ cho video tự chạy khi tắt tiếng, người xem bấm nút thì mới bật
+const batTieng = document.getElementById("batTieng");
+const phimGioiThieu = document.querySelector("#video video");
+batTieng.addEventListener("click", () => {
+  manLon.muted = !manLon.muted;
+  batTieng.textContent = manLon.muted ? "🔇 Bật tiếng" : "🔊 Tắt tiếng";
+  batTieng.setAttribute("aria-pressed", !manLon.muted);
+  if (manLon.muted) return;
+  phimGioiThieu.pause();
+  manLon.currentTime = 0;
+  manLon.play().catch(() => {});
+});
 const nutChon = document.querySelectorAll(".chon button");
 for (const nut of nutChon) nut.addEventListener("click", () => {
   const ten = nut.querySelector("span").textContent;
