@@ -32,9 +32,6 @@ header p { max-width: 620px; margin: 0 auto 28px; font-size: 18px; color: #dbe1f
 .ghi { display: block; margin-top: 12px; font-size: 14px; color: var(--phu); }
 .may { max-width: 860px; margin: 48px auto 0; padding: 10px; border-radius: 32px; background: #000; border: 2px solid #3a4364; box-shadow: 0 30px 80px rgb(0 0 0 / .6); }
 .may img { border-radius: 22px; width: 100%; }
-.may.phim { margin-top: 0; }
-.may.phim video { width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; }
-#video { padding-bottom: 0; }
 section { padding: 72px 0; }
 h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.25; text-align: center; margin-bottom: 10px; }
 .dan { max-width: 620px; margin: 0 auto 36px; text-align: center; color: var(--phu); }
@@ -42,11 +39,28 @@ h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.25; text-align: center; m
 .the { padding: 22px; border-radius: 18px; background: var(--the); border: 1px solid var(--vien); }
 .the h3 { font-size: 18px; margin-bottom: 6px; }
 .the p { color: var(--phu); font-size: 15px; }
-.hieu-ung { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
-.hieu-ung figure { border-radius: 18px; overflow: hidden; background: var(--the); border: 1px solid var(--vien); }
-.hieu-ung video { width: 100%; aspect-ratio: 720 / 108; background: #000; }
-.hieu-ung figcaption { padding: 14px 18px 18px; font-size: 14px; color: var(--phu); }
-.hieu-ung h3 { color: #fff; font-size: 17px; }
+.san { border-radius: 20px; overflow: hidden; background: var(--the); border: 1px solid var(--vien); box-shadow: 0 24px 70px rgb(0 0 0 / .55); }
+.san video { width: 100%; aspect-ratio: 720 / 108; background: #000; }
+.san figcaption { padding: 18px 22px 20px; color: var(--phu); }
+.san h3 { color: #fff; font-size: 22px; }
+.chon { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 14px; }
+.chon button { padding: 0; overflow: hidden; border-radius: 12px; border: 2px solid var(--vien); background: var(--the); color: var(--phu); font: 600 13px/1.35 system-ui, sans-serif; cursor: pointer; }
+.chon button:hover { color: #fff; }
+.chon button[aria-pressed="true"] { border-color: #ff3a36; color: #fff; }
+.chon img { width: 100%; height: auto; aspect-ratio: 720 / 108; }
+.chon span { display: block; padding: 8px 6px; }
+.tinh { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tinh .the:nth-child(-n+2) { grid-column: span 2; padding: 28px; background: linear-gradient(135deg, #2b1020, var(--the) 70%); border-color: #5a2236; }
+.tinh .the:nth-child(-n+2) h3 { font-size: 22px; }
+.tinh svg { width: 44px; height: 44px; margin-bottom: 14px; padding: 10px; border-radius: 12px; background: rgb(255 58 54 / .14); fill: none; stroke: #ff6a66; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dau { display: grid; gap: 40px; align-items: center; }
+.dau .may { margin-top: 0; }
+.dau .may video { width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; }
+#video { scroll-margin-top: 90px; }
+#video figcaption { margin-top: 12px; font-size: 14px; color: var(--phu); }
+@media (min-width: 900px) { .dau { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); text-align: left; } .dau h1 { font-size: clamp(32px, 3.6vw, 42px); margin-left: 0; } .dau p { margin-left: 0; } .khung.dau { max-width: 1240px; } #video figcaption { text-align: center; } }
+@media (max-width: 899px) { .tinh { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .chon { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tinh { grid-template-columns: minmax(0, 1fr); } .tinh .the:nth-child(-n+2) { grid-column: auto; } }
 .som { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 8px; background: #33405f; font: 600 12px/18px system-ui, sans-serif; vertical-align: middle; }
 .anh { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
 .anh img { border-radius: 18px; border: 1px solid var(--vien); width: 100%; }
@@ -77,32 +91,33 @@ footer { padding: 28px 20px; text-align: center; color: var(--phu); font-size: 1
 </nav>
 
 <header>
-  <div class="khung">
-    <h1>Live bóng đá sân phủi, bảng tỷ số nằm ngay trên hình</h1>
-    <p>Một chiếc điện thoại Android là đủ để quay hoặc phát trực tiếp lên YouTube, Facebook. Ghi bàn là cả bảng tỷ số ăn mừng.</p>
-    <a class="nut tai">Tải app cho Android</a>
-    <span class="ghi">Android 8 trở lên · khoảng 176 MB · miễn phí</span>
-    <div class="may"><img src="tep/man-hinh-chinh.jpg" alt="Màn hình chính của Sân Live với ba mục Quay video, Phát live và Kho hiệu ứng"></div>
+  <div class="khung dau">
+    <div>
+      <h1>Live bóng đá sân phủi, bảng tỷ số nằm ngay trên hình</h1>
+      <p>Một chiếc điện thoại Android là đủ để quay hoặc phát trực tiếp lên YouTube, Facebook. Ghi bàn là cả bảng tỷ số ăn mừng.</p>
+      <a class="nut tai">Tải app cho Android</a>
+      <span class="ghi">Android 8 trở lên · khoảng 176 MB · miễn phí</span>
+    </div>
+    <figure id="video">
+      <div class="may"><video src="tep/gioi-thieu.mp4" poster="tep/gioi-thieu.jpg" controls playsinline preload="none" aria-label="Video giới thiệu Sân Live"></video></div>
+      <figcaption>Xem app chạy ra sao trong một phút, nhớ bật tiếng.</figcaption>
+    </figure>
   </div>
 </header>
-
-<section id="video">
-  <div class="khung">
-    <h2>Xem Sân Live trong một phút</h2>
-    <p class="dan">Bấm để xem app chạy ra sao. Nhớ bật tiếng.</p>
-    <div class="may phim"><video src="tep/gioi-thieu.mp4" poster="tep/gioi-thieu.jpg" controls playsinline preload="none" aria-label="Video giới thiệu Sân Live"></video></div>
-  </div>
-</section>
 
 <section id="hieu-ung">
   <div class="khung">
     <h2>Bàn thắng nào cũng có màn ăn mừng</h2>
     <p class="dan">Mỗi đội chọn riêng một hiệu ứng, có tiếng đi kèm và đổi màu theo màu áo. Có sẵn 5 hiệu ứng, thêm 11 hiệu ứng khác sắp ra mắt.</p>
-    <div class="hieu-ung">
-      <figure><video src="tep/ninja.mp4" poster="tep/ninja.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Hiệu ứng Phong Cầu Phá Thạch"></video><figcaption><h3>Phong Cầu Phá Thạch <span class="som">Sắp ra mắt</span></h3>Hai ninja vò gió thành cầu, đập vỡ vách đá, chữ GOAL bật ra từ vụ nổ.</figcaption></figure>
-      <figure><video src="tep/red-shark.mp4" poster="tep/red-shark.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Hiệu ứng Hỏa Sa Phá Lãng"></video><figcaption><h3>Hỏa Sa Phá Lãng <span class="som">Sắp ra mắt</span></h3>Cú đấm hóa cá mập lửa đâm vỡ sóng thần, rồi chữ GOAL hải tặc hiện ra.</figcaption></figure>
-      <figure><video src="tep/toc-thuong.mp4" poster="tep/toc-thuong.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Hiệu ứng Thiên Lang Nhất Kích"></video><figcaption><h3>Thiên Lang Nhất Kích <span class="som">Sắp ra mắt</span></h3>Mecha sói lao tới đâm thương, sóng âm đánh sập cả dãy phố.</figcaption></figure>
-      <figure><video src="tep/bach-ho.mp4" poster="tep/bach-ho.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Hiệu ứng Bạch Hổ Trảm Nguyệt"></video><figcaption><h3>Bạch Hổ Trảm Nguyệt <span class="som">Sắp ra mắt</span></h3>Bạch Hổ lướt trên mặt hồ dưới trăng, vung vuốt xé toạc màn đêm.</figcaption></figure>
+    <figure class="san">
+      <video id="manLon" src="tep/ninja.mp4" poster="tep/ninja.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Hiệu ứng Phong Cầu Phá Thạch"></video>
+      <figcaption><h3><b id="tenHieuUng">Phong Cầu Phá Thạch</b> <span class="som">Sắp ra mắt</span></h3><p id="moTa">Hai ninja vò gió thành cầu, đập vỡ vách đá, chữ GOAL bật ra từ vụ nổ.</p></figcaption>
+    </figure>
+    <div class="chon" role="group" aria-label="Chọn hiệu ứng">
+      <button type="button" data-ten="ninja" data-mo-ta="Hai ninja vò gió thành cầu, đập vỡ vách đá, chữ GOAL bật ra từ vụ nổ." aria-pressed="true"><img src="tep/ninja.jpg" alt="" loading="lazy"><span>Phong Cầu Phá Thạch</span></button>
+      <button type="button" data-ten="red-shark" data-mo-ta="Cú đấm hóa cá mập lửa đâm vỡ sóng thần, rồi chữ GOAL hải tặc hiện ra." aria-pressed="false"><img src="tep/red-shark.jpg" alt="" loading="lazy"><span>Hỏa Sa Phá Lãng</span></button>
+      <button type="button" data-ten="toc-thuong" data-mo-ta="Mecha sói lao tới đâm thương, sóng âm đánh sập cả dãy phố." aria-pressed="false"><img src="tep/toc-thuong.jpg" alt="" loading="lazy"><span>Thiên Lang Nhất Kích</span></button>
+      <button type="button" data-ten="bach-ho" data-mo-ta="Bạch Hổ lướt trên mặt hồ dưới trăng, vung vuốt xé toạc màn đêm." aria-pressed="false"><img src="tep/bach-ho.jpg" alt="" loading="lazy"><span>Bạch Hổ Trảm Nguyệt</span></button>
     </div>
   </div>
 </section>
@@ -111,13 +126,13 @@ footer { padding: 28px 20px; text-align: center; color: var(--phu); font-size: 1
   <div class="khung">
     <h2>Làm cho người đứng ngoài sân</h2>
     <p class="dan">Nút to, bấm một chạm, để mắt bạn vẫn theo được trận đấu.</p>
-    <div class="luoi">
-      <div class="the"><h3>Bảng tỷ số sẵn trong video</h3><p>Tên đội, màu áo, logo giải và đồng hồ trận. Chạm để cộng bàn, chạm nhanh hai lần để trừ.</p></div>
-      <div class="the"><h3>Live YouTube và Facebook</h3><p>Dán stream key là phát. Mạng yếu thì tự giảm chất lượng, rớt mạng thì tự nối lại.</p></div>
-      <div class="the"><h3>Quay không cần mạng, live vẫn lưu được</h3><p>Video quay tự tách mỗi 10 phút, lỡ máy tắt đột ngột cũng chỉ mất đoạn đang quay dở. Khi live, bật lưu trong Cài đặt là có luôn video để đăng lại.</p></div>
-      <div class="the"><h3>Giới thiệu đội hình</h3><p>Chọn sẵn một video đội hình, đang quay hoặc live bấm nút ĐH là người xem thấy ngay. Hết video tự quay về camera.</p></div>
-      <div class="the"><h3>Kiểm tra trước trận</h3><p>Một bảng cho biết mạng, stream key, micro, pin và chỗ trống đã ổn chưa.</p></div>
-      <div class="the"><h3>Lỡ rời app vẫn yên tâm</h3><p>Có cuộc gọi hay bấm nhầm ra ngoài, quay lại chỉ cần một nút để phát tiếp.</p></div>
+    <div class="luoi tinh">
+      <div class="the"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M12 6v12M7 10.5v3M16 10.5h1.5v3H16z"/></svg><h3>Bảng tỷ số sẵn trong video</h3><p>Tên đội, màu áo, logo giải và đồng hồ trận. Chạm để cộng bàn, chạm nhanh hai lần để trừ.</p></div>
+      <div class="the"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg><h3>Live YouTube và Facebook</h3><p>Dán stream key là phát. Mạng yếu thì tự giảm chất lượng, rớt mạng thì tự nối lại.</p></div>
+      <div class="the"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg><h3>Quay không cần mạng, live vẫn lưu được</h3><p>Video quay tự tách mỗi 10 phút, lỡ máy tắt đột ngột cũng chỉ mất đoạn đang quay dở. Khi live, bật lưu trong Cài đặt là có luôn video để đăng lại.</p></div>
+      <div class="the"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3.5 3.5 0 0 1 0 6.5M17.5 14.5A6 6 0 0 1 21 20"/></svg><h3>Giới thiệu đội hình</h3><p>Chọn sẵn một video đội hình, đang quay hoặc live bấm nút ĐH là người xem thấy ngay. Hết video tự quay về camera.</p></div>
+      <div class="the"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 13.5l2.5 2.5 4.5-5"/></svg><h3>Kiểm tra trước trận</h3><p>Một bảng cho biết mạng, stream key, micro, pin và chỗ trống đã ổn chưa.</p></div>
+      <div class="the"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v5.5c0 4.8-3.3 8-8 9.5-4.7-1.5-8-4.7-8-9.5V6zM10 9l5 3-5 3z"/></svg><h3>Lỡ rời app vẫn yên tâm</h3><p>Có cuộc gọi hay bấm nhầm ra ngoài, quay lại chỉ cần một nút để phát tiếp.</p></div>
     </div>
   </div>
 </section>
@@ -179,9 +194,24 @@ for (const a of document.querySelectorAll(".tai")) {
   a.setAttribute("download", "");
   if (!a.classList.contains("nut")) a.style.textDecoration = "underline";
 }
-// Video tự chạy, cuộn khỏi màn hình thì tạm dừng cho đỡ tốn pin
-const xem = new IntersectionObserver(muc => muc.forEach(m => m.isIntersecting ? m.target.play().catch(() => {}) : m.target.pause()));
+// Video câm tự chạy, cuộn khỏi màn hình thì tạm dừng. Video giới thiệu chỉ chạy khi người xem bấm.
+const xem = new IntersectionObserver(muc => muc.forEach(m => {
+  if (!m.isIntersecting) m.target.pause();
+  else if (m.target.muted && m.target.autoplay) m.target.play().catch(() => {});
+}));
 document.querySelectorAll("video").forEach(v => xem.observe(v));
+const manLon = document.getElementById("manLon");
+const nutChon = document.querySelectorAll(".chon button");
+for (const nut of nutChon) nut.addEventListener("click", () => {
+  const ten = nut.querySelector("span").textContent;
+  manLon.poster = `tep/${nut.dataset.ten}.jpg`;
+  manLon.src = `tep/${nut.dataset.ten}.mp4`;
+  manLon.setAttribute("aria-label", "Hiệu ứng " + ten);
+  manLon.play().catch(() => {});
+  document.getElementById("tenHieuUng").textContent = ten;
+  document.getElementById("moTa").textContent = nut.dataset.moTa;
+  nutChon.forEach(n => n.setAttribute("aria-pressed", n === nut));
+});
 </script>
 </body>
 </html>
