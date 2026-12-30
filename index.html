@@ -32,6 +32,9 @@ header p { max-width: 620px; margin: 0 auto 28px; font-size: 18px; color: #dbe1f
 .ghi { display: block; margin-top: 12px; font-size: 14px; color: var(--phu); }
 .may { max-width: 860px; margin: 48px auto 0; padding: 10px; border-radius: 32px; background: #000; border: 2px solid #3a4364; box-shadow: 0 30px 80px rgb(0 0 0 / .6); }
 .may img { border-radius: 22px; width: 100%; }
+.may.phim { margin-top: 0; }
+.may.phim video { width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; }
+#video { padding-bottom: 0; }
 section { padding: 72px 0; }
 h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.25; text-align: center; margin-bottom: 10px; }
 .dan { max-width: 620px; margin: 0 auto 36px; text-align: center; color: var(--phu); }
@@ -65,6 +68,7 @@ footer { padding: 28px 20px; text-align: center; color: var(--phu); font-size: 1
 <nav>
   <div class="khung">
     <a class="hieu" href="#"><img src="tep/logo.png" alt="">Sân <b>Live</b></a>
+    <a class="muc" href="#video">Video</a>
     <a class="muc" href="#tinh-nang">Tính năng</a>
     <a class="muc" href="#hieu-ung">Hiệu ứng</a>
     <a class="muc" href="#cai-dat">Cài đặt</a>
@@ -81,6 +85,14 @@ footer { padding: 28px 20px; text-align: center; color: var(--phu); font-size: 1
     <div class="may"><img src="tep/man-hinh-chinh.jpg" alt="Màn hình chính của Sân Live với ba mục Quay video, Phát live và Kho hiệu ứng"></div>
   </div>
 </header>
+
+<section id="video">
+  <div class="khung">
+    <h2>Xem Sân Live trong một phút</h2>
+    <p class="dan">Bấm để xem app chạy ra sao. Nhớ bật tiếng.</p>
+    <div class="may phim"><video src="tep/gioi-thieu.mp4" poster="tep/gioi-thieu.jpg" controls playsinline preload="none" aria-label="Video giới thiệu Sân Live"></video></div>
+  </div>
+</section>
 
 <section id="hieu-ung">
   <div class="khung">
